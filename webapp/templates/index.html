@@ -1,0 +1,1837 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101318">
+<meta name="description" content="ЯсноФото — умное улучшение фотографий.">
+<title>ЯсноФото — улучшение фотографий</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg:#101318;
+    --surface:#171c24;
+    --surface2:#1d2430;
+    --surface3:#242d3b;
+    --border:rgba(255,255,255,.075);
+    --text:#f3f6fb;
+    --muted:#8d98a9;
+    --blue:#70c8ff;
+    --blue2:#a0ddff;
+    --green:#63d6a0;
+    --red:#ff7777;
+    --yellow:#f5c76d;
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body {
+    font-family:'Manrope',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+}
+
+button,input {
+    font:inherit;
+}
+
+button {
+    cursor:pointer;
+}
+
+button:disabled {
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+.app {
+    max-width:1440px;
+    margin:auto;
+    padding:0 42px;
+}
+
+header {
+    height:82px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid var(--border);
+}
+
+.logo {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:var(--text);
+    text-decoration:none;
+}
+
+.logo-icon {
+    width:39px;
+    height:39px;
+    display:grid;
+    place-items:center;
+    border-radius:12px;
+    background:linear-gradient(135deg,#a4e3ff,#4aabeb);
+    color:#102435;
+    font-size:25px;
+    font-weight:800;
+}
+
+.logo-name {
+    font-size:19px;
+    font-weight:800;
+    letter-spacing:-.7px;
+}
+
+.logo-name span,
+h1 span {
+    color:var(--blue);
+}
+
+.header-right {
+    display:flex;
+    align-items:center;
+    gap:24px;
+}
+
+.header-link {
+    color:var(--muted);
+    text-decoration:none;
+    font-size:13px;
+}
+
+.status-pill {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 13px;
+    border:1px solid var(--border);
+    border-radius:30px;
+    color:var(--muted);
+    font-size:11px;
+}
+
+.status-dot {
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--green);
+}
+
+main {
+    padding:65px 0 80px;
+}
+
+.hero {
+    text-align:center;
+    max-width:700px;
+    margin:0 auto 43px;
+}
+
+.eyebrow {
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:7px 12px;
+    border-radius:30px;
+    background:rgba(112,200,255,.08);
+    border:1px solid rgba(112,200,255,.15);
+    color:var(--blue);
+    font-size:11px;
+    font-weight:700;
+    margin-bottom:19px;
+}
+
+.eyebrow span {
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--blue);
+}
+
+h1 {
+    font-size:clamp(34px,5vw,55px);
+    font-weight:800;
+    line-height:1.12;
+    letter-spacing:-2.6px;
+    margin-bottom:17px;
+}
+
+.hero-description {
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.8;
+    max-width:530px;
+    margin:auto;
+}
+
+.upload-card {
+    max-width:850px;
+    margin:auto;
+    padding:9px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:24px;
+}
+
+.drop-zone {
+    min-height:260px;
+    border:1px dashed rgba(112,200,255,.3);
+    border-radius:17px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:30px 20px;
+    background:radial-gradient(ellipse at center,rgba(64,148,204,.09),transparent 65%);
+    transition:.2s;
+    cursor:pointer;
+}
+
+.drop-zone.dragover {
+    border-color:var(--blue);
+    background:rgba(112,200,255,.1);
+}
+
+.upload-icon {
+    width:66px;
+    height:66px;
+    display:grid;
+    place-items:center;
+    border-radius:20px;
+    background:rgba(112,200,255,.1);
+    color:var(--blue);
+    font-size:30px;
+    margin-bottom:19px;
+}
+
+.drop-zone h2 {
+    font-size:18px;
+    margin-bottom:8px;
+}
+
+.drop-zone p {
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:19px;
+}
+
+.primary-btn {
+    border:none;
+    background:var(--blue);
+    color:#102435;
+    font-weight:800;
+    padding:12px 23px;
+    border-radius:10px;
+    font-size:13px;
+}
+
+.primary-btn:hover {
+    background:var(--blue2);
+}
+
+.upload-formats {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:21px;
+}
+
+.format-tag {
+    padding:5px 9px;
+    border:1px solid var(--border);
+    border-radius:6px;
+    color:var(--muted);
+    font-size:10px;
+}
+
+.upload-footer {
+    padding:15px 17px 9px;
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    color:var(--muted);
+    font-size:11px;
+}
+
+#fileInput {
+    display:none;
+}
+
+.stats {
+    max-width:850px;
+    margin:24px auto 0;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+}
+
+.stat-card {
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:16px 19px;
+}
+
+.stat-label {
+    color:var(--muted);
+    font-size:11px;
+    margin-bottom:5px;
+}
+
+.stat-value {
+    font-size:23px;
+    font-weight:800;
+}
+
+.tasks-section {
+    margin-top:58px;
+}
+
+.section-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    margin-bottom:19px;
+}
+
+.section-title {
+    display:flex;
+    align-items:center;
+    gap:11px;
+}
+
+.section-title h2 {
+    font-size:19px;
+}
+
+.count-badge {
+    padding:3px 8px;
+    border-radius:7px;
+    background:var(--surface3);
+    color:var(--muted);
+    font-size:11px;
+}
+
+.task-actions {
+    display:flex;
+    gap:9px;
+}
+
+.secondary-btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:9px 13px;
+    border-radius:9px;
+    border:1px solid var(--border);
+    background:var(--surface);
+    color:var(--text);
+    font-size:11px;
+    font-weight:700;
+}
+
+.secondary-btn:hover:not(:disabled) {
+    border-color:rgba(112,200,255,.4);
+    color:var(--blue);
+}
+
+
+.empty-state {
+    text-align:center;
+    padding:53px 20px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:17px;
+}
+
+.empty-icon {
+    font-size:30px;
+    margin-bottom:13px;
+    color:var(--muted);
+}
+
+.empty-state h3 {
+    font-size:14px;
+    margin-bottom:6px;
+}
+
+.empty-state p {
+    color:var(--muted);
+    font-size:12px;
+}
+
+.tasks-grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:15px;
+}
+
+.task-card {
+    min-width:0;
+    overflow:hidden;
+    border-radius:15px;
+    background:var(--surface);
+    border:1px solid var(--border);
+}
+
+.task-preview {
+    height:180px;
+    background:var(--surface2);
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+.task-preview img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.preview-placeholder {
+    color:var(--muted);
+    font-size:30px;
+}
+
+.task-preview-overlay {
+    position:absolute;
+    left:10px;
+    top:10px;
+}
+
+.task-body {
+    padding:14px;
+}
+
+.task-name {
+    font-size:12px;
+    font-weight:700;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    margin-bottom:9px;
+}
+
+.task-meta {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    color:var(--muted);
+    font-size:10px;
+    margin-bottom:12px;
+}
+
+.task-status {
+    display:inline-flex;
+    align-items:center;
+    padding:5px 8px;
+    border-radius:6px;
+    font-size:10px;
+    font-weight:700;
+}
+
+.task-status.pending {
+    background:rgba(245,199,109,.1);
+    color:var(--yellow);
+}
+
+.task-status.processing {
+    background:rgba(112,200,255,.1);
+    color:var(--blue);
+}
+
+.task-status.done {
+    background:rgba(99,214,160,.1);
+    color:var(--green);
+}
+
+.task-status.error,
+.task-status.aborted {
+    background:rgba(255,119,119,.1);
+    color:var(--red);
+}
+
+.progress-track {
+    width:100%;
+    height:4px;
+    background:var(--surface3);
+    border-radius:10px;
+    overflow:hidden;
+    margin-bottom:12px;
+}
+
+.progress-fill {
+    height:100%;
+    background:var(--blue);
+    transition:width .3s;
+}
+
+.task-bottom {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+}
+
+.task-progress-text {
+    font-size:10px;
+    color:var(--muted);
+}
+
+.task-buttons {
+    display:flex;
+    gap:6px;
+}
+
+.icon-btn {
+    width:29px;
+    height:29px;
+    display:grid;
+    place-items:center;
+    background:var(--surface3);
+    border:1px solid transparent;
+    color:var(--muted);
+    border-radius:7px;
+}
+
+.icon-btn:hover {
+    color:var(--blue);
+    border-color:rgba(112,200,255,.25);
+}
+
+.task-error {
+    font-size:10px;
+    color:var(--red);
+    margin-bottom:10px;
+    overflow-wrap:anywhere;
+}
+
+.features {
+    margin-top:75px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.feature-card {
+    padding:21px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:var(--surface);
+}
+
+.feature-icon {
+    font-size:23px;
+    color:var(--blue);
+    margin-bottom:14px;
+}
+
+.feature-card h3 {
+    font-size:13px;
+    margin-bottom:7px;
+}
+
+.feature-card p {
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.7;
+}
+
+footer {
+    border-top:1px solid var(--border);
+    padding:25px 0;
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    margin-top:65px;
+    color:var(--muted);
+    font-size:11px;
+}
+
+footer strong {
+    color:var(--text);
+}
+
+.modal {
+    position:fixed;
+    inset:0;
+    z-index:100;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:rgba(0,0,0,.8);
+    backdrop-filter:blur(8px);
+}
+
+.modal.open {
+    display:flex;
+}
+
+.modal-content {
+    width:100%;
+    max-width:950px;
+    max-height:90vh;
+    overflow:auto;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:20px;
+}
+
+.modal-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.modal-header h3 {
+    font-size:15px;
+}
+
+.modal-image {
+    width:100%;
+    max-height:68vh;
+    object-fit:contain;
+    border-radius:10px;
+    background:#0b0d11;
+}
+
+.toast-container {
+    position:fixed;
+    bottom:22px;
+    right:22px;
+    z-index:200;
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+}
+
+.toast {
+    max-width:340px;
+    padding:13px 17px;
+    border:1px solid var(--border);
+    background:var(--surface2);
+    border-radius:11px;
+    box-shadow:0 10px 40px rgba(0,0,0,.3);
+    font-size:12px;
+}
+
+.toast.success {
+    border-color:rgba(99,214,160,.3);
+}
+
+.toast.error {
+    border-color:rgba(255,119,119,.3);
+}
+
+@media(max-width:1000px) {
+    .tasks-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .app {
+        padding:0 25px;
+    }
+}
+
+@media(max-width:650px) {
+    .app {
+        padding:0 16px;
+    }
+
+    header {
+        height:69px;
+    }
+
+    .header-link {
+        display:none;
+    }
+
+    main {
+        padding-top:43px;
+    }
+
+    h1 {
+        letter-spacing:-1.5px;
+    }
+
+    .hero-description {
+        font-size:13px;
+    }
+
+    .drop-zone {
+        min-height:235px;
+    }
+
+    .upload-footer {
+        flex-direction:column;
+    }
+
+    .stats {
+        gap:7px;
+    }
+
+    .stat-card {
+        padding:12px 10px;
+    }
+
+    .stat-value {
+        font-size:19px;
+    }
+
+    .stat-label {
+        font-size:9px;
+    }
+
+    .section-heading {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .tasks-grid,
+    .features {
+        grid-template-columns:1fr;
+    }
+
+    .task-preview {
+        height:210px;
+    }
+
+    footer {
+        flex-direction:column;
+    }
+}
+
+@media(max-width:380px) {
+    .status-pill {
+        display:none;
+    }
+
+    .task-actions {
+        width:100%;
+    }
+
+    .task-actions button {
+        flex:1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+    <a href="/" class="logo">
+        <div class="logo-icon">✳</div>
+        <div class="logo-name">Ясно<span>Фото</span></div>
+    </a>
+
+    <div class="header-right">
+        <a href="/about" class="header-link">О проекте</a>
+        <div class="status-pill">
+            <span class="status-dot"></span>
+            Сервис доступен
+        </div>
+    </div>
+</header>
+
+<main>
+
+<section class="hero">
+    <div class="eyebrow">
+        <span></span>
+        Умное улучшение изображений
+    </div>
+
+    <h1>
+        Сделайте фотографии<br>
+        <span>ещё лучше</span>
+    </h1>
+
+    <p class="hero-description">
+        Загружайте изображения и позвольте искусственному интеллекту
+        улучшить яркость, контраст и насыщенность ваших фотографий.
+    </p>
+</section>
+
+<section class="upload-card">
+    <div class="drop-zone" id="dropZone">
+
+        <div class="upload-icon">↑</div>
+
+        <h2>Загрузите фотографии</h2>
+
+        <p>Перетащите изображения сюда или выберите их на устройстве</p>
+
+        <button class="primary-btn" id="selectFilesBtn" type="button">
+            Выбрать фотографии
+        </button>
+
+        <div class="upload-formats">
+            <span class="format-tag">JPG</span>
+            <span class="format-tag">PNG</span>
+            <span class="format-tag">WEBP</span>
+            <span class="format-tag">BMP</span>
+            <span class="format-tag">TIFF</span>
+            <span class="format-tag">До 50 МБ</span>
+        </div>
+
+    </div>
+
+    <div class="upload-footer">
+        <span>✓ Изображения обрабатываются автоматически</span>
+        <span>◷ Обычно занимает несколько секунд</span>
+    </div>
+</section>
+
+<input
+    type="file"
+    id="fileInput"
+    accept=".jpg,.jpeg,.png,.bmp,.tiff,.tif,.webp,.jfif,image/*"
+    multiple
+>
+
+<section class="stats">
+    <div class="stat-card">
+        <div class="stat-label">Всего фотографий</div>
+        <div class="stat-value" id="totalCount">0</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Обработано</div>
+        <div class="stat-value" id="doneCount">0</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">В процессе</div>
+        <div class="stat-value" id="processingCount">0</div>
+    </div>
+</section>
+
+<section class="tasks-section">
+
+    <div class="section-heading">
+
+        <div class="section-title">
+            <h2>Ваши фотографии</h2>
+            <span class="count-badge" id="taskCount">0</span>
+        </div>
+
+        <div class="task-actions">
+
+            <button class="secondary-btn" id="clearBtn" type="button">
+                Очистить список
+            </button>
+
+
+        </div>
+
+    </div>
+
+    <div class="empty-state" id="emptyState">
+        <div class="empty-icon">▧</div>
+        <h3>Здесь пока пусто</h3>
+        <p>Добавьте фотографии, чтобы начать улучшение</p>
+    </div>
+
+    <div class="tasks-grid" id="tasksGrid"></div>
+
+</section>
+
+<section class="features">
+
+    <div class="feature-card">
+        <div class="feature-icon">✦</div>
+        <h3>Умное улучшение</h3>
+        <p>
+            Модель анализирует изображение и подбирает параметры
+            коррекции яркости, контраста и насыщенности.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">▧</div>
+        <h3>Пакетная обработка</h3>
+        <p>
+            Загружайте сразу несколько фотографий и отслеживайте
+            выполнение каждой задачи отдельно.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">↓</div>
+        <h3>Удобное скачивание</h3>
+        <p>
+            Скачивайте каждую готовую фотографию отдельно в исходном
+            качестве.
+        </p>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <div><strong>ЯсноФото</strong> — фотографии в лучшем свете.</div>
+    <div>© 2026 ЯсноФото</div>
+</footer>
+
+</div>
+
+
+<div class="modal" id="previewModal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h3 id="previewTitle">Предпросмотр фотографии</h3>
+
+            <button class="icon-btn" id="closePreviewBtn" type="button">
+                ✕
+            </button>
+        </div>
+
+        <img
+            class="modal-image"
+            id="previewImage"
+            src=""
+            alt="Предпросмотр результата"
+        >
+
+    </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+
+<script>
+'use strict';
+
+
+/* =========================================================
+   СОСТОЯНИЕ
+========================================================= */
+
+const tasks = new Map();
+
+const fileInput = document.getElementById('fileInput');
+const dropZone = document.getElementById('dropZone');
+const tasksGrid = document.getElementById('tasksGrid');
+const emptyState = document.getElementById('emptyState');
+
+const totalCount = document.getElementById('totalCount');
+const doneCount = document.getElementById('doneCount');
+const processingCount = document.getElementById('processingCount');
+
+const taskCount = document.getElementById('taskCount');
+
+const previewModal = document.getElementById('previewModal');
+const previewImage = document.getElementById('previewImage');
+const previewTitle = document.getElementById('previewTitle');
+
+const pollingTimers = new Map();
+
+let uploadingCount = 0;
+
+
+/* =========================================================
+   ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+========================================================= */
+
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#039;'
+    })[char]);
+}
+
+
+function formatBytes(bytes) {
+    if (!bytes || bytes < 0) return '—';
+
+    if (bytes < 1024) {
+        return bytes + ' Б';
+    }
+
+    if (bytes < 1024 * 1024) {
+        return (bytes / 1024).toFixed(1) + ' КБ';
+    }
+
+    return (bytes / (1024 * 1024)).toFixed(1) + ' МБ';
+}
+
+
+function showToast(message, type = 'success') {
+    const toast = document.createElement('div');
+
+    toast.className = `toast ${type}`;
+    toast.textContent = message;
+
+    document.getElementById('toastContainer').appendChild(toast);
+
+    setTimeout(() => toast.remove(), 3500);
+}
+
+
+function getStatusLabel(status) {
+    const labels = {
+        pending:'В очереди',
+        processing:'Обработка',
+        done:'Готово',
+        error:'Ошибка',
+        aborted:'Отменено'
+    };
+
+    return labels[status] || status;
+}
+
+
+function getTaskId(task) {
+    return task.id || task.task_id || null;
+}
+
+
+function getResultUrl(task) {
+    return task.result_url ||
+           task.output_url ||
+           task.preview_url ||
+           null;
+}
+
+
+/* =========================================================
+   СТАТИСТИКА
+========================================================= */
+
+function updateStats() {
+    const allTasks = Array.from(tasks.values());
+
+    const completed = allTasks.filter(
+        task => task.status === 'done'
+    ).length;
+
+    const processing = allTasks.filter(
+        task =>
+            task.status === 'processing' ||
+            task.status === 'pending'
+    ).length;
+
+    totalCount.textContent = allTasks.length + uploadingCount;
+    doneCount.textContent = completed;
+    processingCount.textContent = processing;
+
+    taskCount.textContent = allTasks.length;
+
+}
+
+
+/* =========================================================
+   ОТРИСОВКА
+========================================================= */
+
+function renderTasks() {
+    const allTasks = Array.from(tasks.values());
+
+    emptyState.style.display = allTasks.length ? 'none' : 'block';
+
+    tasksGrid.innerHTML = '';
+
+    allTasks.forEach(task => {
+        tasksGrid.appendChild(
+            createTaskCard(task)
+        );
+    });
+
+    updateStats();
+}
+
+
+function createTaskCard(task) {
+    const card = document.createElement('article');
+
+    card.className = 'task-card';
+
+    const id = getTaskId(task);
+    const status = task.status || 'pending';
+
+    const progress = Math.max(
+        0,
+        Math.min(100, Number(task.progress) || 0)
+    );
+
+    const filename = task.filename || 'Фотография';
+
+    const resultUrl = getResultUrl(task);
+
+    let previewHTML = `
+        <div class="preview-placeholder">▧</div>
+    `;
+
+    if (status === 'done' && resultUrl) {
+        previewHTML = `
+            <img
+                src="${escapeHTML(resultUrl)}"
+                alt="${escapeHTML(filename)}"
+                loading="lazy"
+                onerror="this.style.display='none'"
+            >
+        `;
+    }
+
+    const size = task.result_size
+        ? formatBytes(task.result_size)
+        : formatBytes(task.file_size);
+
+    const dimensions = task.result_dimensions
+        ? `${task.result_dimensions.width} × ${task.result_dimensions.height}`
+        : size;
+
+    let errorHTML = '';
+
+    if (status === 'error') {
+        errorHTML = `
+            <div class="task-error">
+                ${escapeHTML(task.error || 'Не удалось обработать изображение')}
+            </div>
+        `;
+    }
+
+    let actionButtons = '';
+
+    if (status === 'done') {
+        actionButtons = `
+            <button class="icon-btn" data-action="preview" data-id="${escapeHTML(id)}" title="Предпросмотр">
+                ◉
+            </button>
+
+            <button class="icon-btn" data-action="download" data-id="${escapeHTML(id)}" title="Скачать">
+                ↓
+            </button>
+        `;
+    }
+
+    if (status === 'error') {
+        actionButtons = `
+            <button class="icon-btn" data-action="retry" data-id="${escapeHTML(id)}" title="Повторить">
+                ↻
+            </button>
+        `;
+    }
+
+    if (status === 'pending' || status === 'processing') {
+        actionButtons = `
+            <button class="icon-btn" data-action="cancel" data-id="${escapeHTML(id)}" title="Отменить">
+                ✕
+            </button>
+        `;
+    }
+
+    actionButtons += `
+        <button class="icon-btn" data-action="remove" data-id="${escapeHTML(id)}" title="Убрать из списка">
+            ×
+        </button>
+    `;
+
+    card.innerHTML = `
+        <div class="task-preview">
+            ${previewHTML}
+
+            <div class="task-preview-overlay">
+                <span class="task-status ${escapeHTML(status)}">
+                    ${escapeHTML(getStatusLabel(status))}
+                </span>
+            </div>
+        </div>
+
+        <div class="task-body">
+
+            <div class="task-name" title="${escapeHTML(filename)}">
+                ${escapeHTML(filename)}
+            </div>
+
+            <div class="task-meta">
+                <span>${escapeHTML(dimensions)}</span>
+                <span>${status === 'done' ? 'Готово' : 'Фото'}</span>
+            </div>
+
+            ${errorHTML}
+
+            <div class="progress-track">
+                <div class="progress-fill" style="width:${progress}%"></div>
+            </div>
+
+            <div class="task-bottom">
+                <span class="task-progress-text">${progress}%</span>
+
+                <div class="task-buttons">
+                    ${actionButtons}
+                </div>
+            </div>
+
+        </div>
+    `;
+
+    return card;
+}
+
+
+/* =========================================================
+   ВЫБОР ФАЙЛОВ
+========================================================= */
+
+document.getElementById('selectFilesBtn').addEventListener(
+    'click',
+    event => {
+        event.stopPropagation();
+        fileInput.click();
+    }
+);
+
+
+dropZone.addEventListener('click', event => {
+    if (event.target.closest('button')) return;
+
+    fileInput.click();
+});
+
+
+fileInput.addEventListener('change', event => {
+    uploadFiles(
+        Array.from(event.target.files || [])
+    );
+
+    fileInput.value = '';
+});
+
+
+/* =========================================================
+   DRAG & DROP
+========================================================= */
+
+['dragenter','dragover'].forEach(eventName => {
+    dropZone.addEventListener(eventName, event => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        dropZone.classList.add('dragover');
+    });
+});
+
+
+['dragleave','drop'].forEach(eventName => {
+    dropZone.addEventListener(eventName, event => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        dropZone.classList.remove('dragover');
+    });
+});
+
+
+dropZone.addEventListener('drop', event => {
+    uploadFiles(
+        Array.from(event.dataTransfer.files || [])
+    );
+});
+
+
+/* =========================================================
+   ПРОВЕРКА ФАЙЛОВ
+========================================================= */
+
+const allowedExtensions = [
+    'jpg',
+    'jpeg',
+    'png',
+    'bmp',
+    'tiff',
+    'tif',
+    'webp',
+    'jfif'
+];
+
+
+function validateFile(file) {
+    const extension = file.name
+        .split('.')
+        .pop()
+        .toLowerCase();
+
+    if (!allowedExtensions.includes(extension)) {
+        showToast(
+            `Формат ${extension} не поддерживается`,
+            'error'
+        );
+
+        return false;
+    }
+
+    if (file.size > 50 * 1024 * 1024) {
+        showToast(
+            `${file.name}: размер превышает 50 МБ`,
+            'error'
+        );
+
+        return false;
+    }
+
+    return true;
+}
+
+
+/* =========================================================
+   ЗАГРУЗКА
+========================================================= */
+
+async function uploadFiles(files) {
+    const validFiles = files.filter(validateFile);
+
+    if (!validFiles.length) return;
+
+    for (const file of validFiles) {
+        await uploadSingleFile(file);
+    }
+
+    renderTasks();
+}
+
+
+async function uploadSingleFile(file) {
+    uploadingCount++;
+
+    updateStats();
+
+    const localId = 'local_' + crypto.randomUUID();
+
+    const localTask = {
+        id:localId,
+        filename:file.name,
+        status:'pending',
+        progress:0,
+        file:file,
+        local:true,
+        file_size:file.size
+    };
+
+    tasks.set(localId, localTask);
+
+    renderTasks();
+
+    const formData = new FormData();
+
+    formData.append('file', file);
+
+    try {
+        const response = await fetch('/task', {
+            method:'POST',
+            body:formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || 'Ошибка загрузки файла'
+            );
+        }
+
+        const taskId = data.task_id || data.id;
+
+        if (!taskId) {
+            throw new Error(
+                'Сервер не вернул идентификатор задачи'
+            );
+        }
+
+        tasks.delete(localId);
+
+        const task = {
+            ...localTask,
+            ...data,
+            id:taskId,
+            task_id:taskId,
+            status:data.status || 'pending',
+            progress:data.progress || 0,
+            local:false
+        };
+
+        tasks.set(taskId, task);
+
+        startPolling(taskId);
+
+        showToast(
+            `${file.name} добавлен в очередь`
+        );
+
+    } catch (error) {
+        localTask.status = 'error';
+        localTask.error = error.message;
+        localTask.local = false;
+
+        tasks.set(localId, localTask);
+
+        showToast(
+            error.message,
+            'error'
+        );
+
+    } finally {
+        uploadingCount--;
+
+        renderTasks();
+    }
+}
+
+
+/* =========================================================
+   СТАТУС ЗАДАЧИ
+========================================================= */
+
+async function fetchTaskStatus(taskId) {
+    const response = await fetch(
+        `/task/${encodeURIComponent(taskId)}/status`,
+        {
+            method:'GET',
+            cache:'no-store'
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            data.error || 'Не удалось получить статус'
+        );
+    }
+
+    return data;
+}
+
+
+function updateTask(taskId, data) {
+    const currentTask = tasks.get(taskId);
+
+    if (!currentTask) return;
+
+    const updatedTask = {
+        ...currentTask,
+        ...data,
+        id:taskId,
+        task_id:taskId
+    };
+
+    tasks.set(taskId, updatedTask);
+
+    if (
+        updatedTask.status === 'done' ||
+        updatedTask.status === 'error' ||
+        updatedTask.status === 'aborted'
+    ) {
+        stopPolling(taskId);
+    }
+
+    renderTasks();
+}
+
+
+/* =========================================================
+   POLLING
+========================================================= */
+
+function startPolling(taskId) {
+    if (pollingTimers.has(taskId)) return;
+
+    const timer = setInterval(async () => {
+        try {
+            const data = await fetchTaskStatus(taskId);
+
+            updateTask(taskId, data);
+
+        } catch (error) {
+            console.error(
+                'Status polling error:',
+                error
+            );
+        }
+    }, 1500);
+
+    pollingTimers.set(taskId, timer);
+
+    fetchTaskStatus(taskId)
+        .then(data => updateTask(taskId, data))
+        .catch(error => console.error(error));
+}
+
+
+function stopPolling(taskId) {
+    const timer = pollingTimers.get(taskId);
+
+    if (timer) {
+        clearInterval(timer);
+        pollingTimers.delete(taskId);
+    }
+}
+
+
+/* =========================================================
+   ОТМЕНА
+========================================================= */
+
+async function cancelTask(taskId) {
+    if (!confirm('Отменить обработку этой фотографии?')) {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `/task/${encodeURIComponent(taskId)}`,
+            {
+                method:'DELETE'
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || 'Не удалось отменить задачу'
+            );
+        }
+
+        stopPolling(taskId);
+
+        updateTask(taskId, {
+            status:'aborted',
+            progress:0
+        });
+
+        showToast('Обработка отменена');
+
+    } catch (error) {
+        showToast(error.message, 'error');
+    }
+}
+
+
+/* =========================================================
+   ПОВТОРНАЯ ОБРАБОТКА
+========================================================= */
+
+async function retryTask(taskId) {
+    const oldTask = tasks.get(taskId);
+
+    if (!oldTask || !oldTask.file) {
+        showToast(
+            'Исходный файл недоступен. Загрузите фотографию повторно.',
+            'error'
+        );
+
+        return;
+    }
+
+    await uploadSingleFile(oldTask.file);
+}
+
+
+/* =========================================================
+   СКАЧИВАНИЕ ОДНОГО РЕЗУЛЬТАТА
+========================================================= */
+
+function downloadTask(taskId) {
+    const task = tasks.get(taskId);
+
+    if (!task || task.status !== 'done') {
+        showToast(
+            'Изображение ещё не готово',
+            'error'
+        );
+
+        return;
+    }
+
+    const link = document.createElement('a');
+
+    link.href =
+        `/task/${encodeURIComponent(taskId)}/result`;
+
+    link.download = '';
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+}
+
+
+/* =========================================================
+   ПРЕДПРОСМОТР
+========================================================= */
+
+function openPreview(taskId) {
+    const task = tasks.get(taskId);
+
+    if (!task || task.status !== 'done') return;
+
+    const resultUrl = getResultUrl(task);
+
+    if (!resultUrl) {
+        showToast(
+            'Ссылка на изображение отсутствует',
+            'error'
+        );
+
+        return;
+    }
+
+    previewTitle.textContent =
+        task.filename || 'Предпросмотр фотографии';
+
+    previewImage.src =
+        resultUrl + (resultUrl.includes('?') ? '&' : '?') + 't=' + Date.now();
+
+    previewModal.classList.add('open');
+}
+
+
+function closePreview() {
+    previewModal.classList.remove('open');
+    previewImage.src = '';
+}
+
+
+document.getElementById('closePreviewBtn').addEventListener(
+    'click',
+    closePreview
+);
+
+
+previewModal.addEventListener('click', event => {
+    if (event.target === previewModal) {
+        closePreview();
+    }
+});
+
+
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+        closePreview();
+    }
+});
+
+
+/* =========================================================
+   ДЕЙСТВИЯ КАРТОЧЕК
+========================================================= */
+
+tasksGrid.addEventListener('click', event => {
+    const button = event.target.closest('[data-action]');
+
+    if (!button) return;
+
+    const action = button.dataset.action;
+    const taskId = button.dataset.id;
+
+    if (!taskId) return;
+
+    switch (action) {
+        case 'preview':
+            openPreview(taskId);
+            break;
+
+        case 'download':
+            downloadTask(taskId);
+            break;
+
+        case 'cancel':
+            cancelTask(taskId);
+            break;
+
+        case 'retry':
+            retryTask(taskId);
+            break;
+
+        case 'remove':
+            removeTask(taskId);
+            break;
+    }
+});
+
+
+/* =========================================================
+   УДАЛЕНИЕ КАРТОЧКИ
+========================================================= */
+
+function removeTask(taskId) {
+    const task = tasks.get(taskId);
+
+    if (!task) return;
+
+    if (
+        task.status === 'processing' ||
+        task.status === 'pending'
+    ) {
+        showToast(
+            'Сначала отмените обработку',
+            'error'
+        );
+
+        return;
+    }
+
+    stopPolling(taskId);
+
+    tasks.delete(taskId);
+
+    renderTasks();
+}
+
+
+/* =========================================================
+   ОЧИСТКА СПИСКА
+========================================================= */
+
+document.getElementById('clearBtn').addEventListener(
+    'click',
+    () => {
+        const removableTasks = Array.from(
+            tasks.values()
+        ).filter(task =>
+            task.status === 'done' ||
+            task.status === 'error' ||
+            task.status === 'aborted'
+        );
+
+        if (!removableTasks.length) {
+            showToast('Нет завершённых задач для очистки');
+            return;
+        }
+
+        if (!confirm(
+            `Убрать ${removableTasks.length} задач из списка?`
+        )) {
+            return;
+        }
+
+        removableTasks.forEach(task => {
+            const id = getTaskId(task);
+
+            if (id) {
+                stopPolling(id);
+                tasks.delete(id);
+            }
+        });
+
+        renderTasks();
+
+        showToast('Список обновлён');
+    }
+);
+
+
+/* =========================================================
+   ВОССТАНОВЛЕНИЕ ЗАДАЧ ИЗ SQLITE
+========================================================= */
+
+async function restoreTasks() {
+    try {
+        const response = await fetch('/tasks', {
+            method:'GET',
+            cache:'no-store'
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || 'Не удалось восстановить задачи'
+            );
+        }
+
+        const savedTasks = Array.isArray(data.tasks)
+            ? data.tasks
+            : [];
+
+        tasks.clear();
+
+        savedTasks.forEach(task => {
+            const taskId = task.id || task.task_id;
+
+            if (!taskId) return;
+
+            const restoredTask = {
+                ...task,
+                id:taskId,
+                task_id:taskId,
+                local:false
+            };
+
+            tasks.set(taskId, restoredTask);
+
+            if (
+                task.status === 'pending' ||
+                task.status === 'processing'
+            ) {
+                startPolling(taskId);
+            }
+        });
+
+        renderTasks();
+
+        if (savedTasks.length) {
+            showToast(
+                `Восстановлено задач: ${savedTasks.length}`
+            );
+        }
+
+    } catch (error) {
+        console.error(
+            'Task restoration error:',
+            error
+        );
+
+        showToast(
+            'Не удалось восстановить список задач',
+            'error'
+        );
+
+        renderTasks();
+    }
+}
+
+
+/* =========================================================
+   ИНИЦИАЛИЗАЦИЯ
+========================================================= */
+
+renderTasks();
+restoreTasks();
+
+</script>
+
+</body>
+</html>
